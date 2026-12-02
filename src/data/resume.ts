@@ -39,7 +39,7 @@ export const resumeSections: { id: string; title: string; entries: ResumeEntry[]
         location: "Columbus, OH", dates: "June 2026 – August 2026", summary: "JPMorgan Chase",
         bullets: [
           "Reduced API overhead by 95% by engineering a bulk ACH cancellation system batching 20-30 transactions per call",
-          "Eliminated manual ID entry via server side PostgreSQL lookups, cutting inputs from 4 per txn to 2 per batch",
+          "Eliminated manual ID entry via server side PostgreSQL lookups, cutting inputs from 4 per transaction to 2 per batch",
           "Verified the cancellation API with 30+ JUnit tests in Jenkins, Bruno validation, and senior engineer code review",
           "Automated Splunk query generation from natural language via an internal MCP server, cutting log analysis time",
         ],
@@ -53,7 +53,7 @@ export const resumeSections: { id: string; title: string; entries: ResumeEntry[]
         bullets: [
           "Conduct 1:1 resume reviews and mock interviews, and provide career guidance to students",
           "Facilitate workshops and deliver 3+ presentations per semester on professional and career readiness",
-          "Collaborate with student workers and career staff to improve coaching strategies and interview prep resources",
+          "Collaborate with student workers and career staff to improve coaching strategies and interview preparation resources",
         ],
         context: "Alongside technical work, I support students through resume and cover letter reviews, mock interviews, professional presentations, and tabling for CCES.",
       },
