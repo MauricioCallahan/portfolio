@@ -38,13 +38,13 @@ export const resumeSections: { id: string; title: string; entries: ResumeEntry[]
         id: "jpmorgan-chase", title: "Software Engineering Intern", organization: "JPMorgan Chase",
         location: "Columbus, OH", dates: "June 2026 – August 2026", summary: "JPMorgan Chase",
         bullets: [
-          "Built a bulk ACH cancellation API in Spring Boot, replacing per call with batches (typically 20 to 30 transactions)",
-          "Reduced required inputs from 4 per transaction to 2 per batch by resolving IDs from client reference numbers",
-          "Verified the cancellation API with 30+ JUnit tests in Jenkins, Bruno validation and senior engineer code review",
-          "Created an agent skill that translates plain English requests into Splunk queries through an internal MCP server",
+          "Reduced API overhead by 95% by engineering a bulk ACH cancellation system batching 20-30 transactions per call",
+          "Eliminated manual ID entry via server side PostgreSQL lookups, cutting inputs from 4 per txn to 2 per batch",
+          "Verified the cancellation API with 30+ JUnit tests in Jenkins, Bruno validation, and senior engineer code review",
+          "Automated Splunk query generation from natural language via an internal MCP server, cutting log analysis time",
         ],
         context: "My focus was backend systems supporting ACH transactions: API functionality for cancellations, efficient database operations, and correct transaction handling.",
-        technologies: ["Java", "Spring Boot", "JUnit", "Jenkins", "Bruno", "MCP", "Splunk"],
+        technologies: ["Java", "Spring Boot", "PostgreSQL", "JUnit", "Jenkins", "Bruno", "MCP", "Splunk"],
       },
       {
         id: "peer-career-coach", title: "Peer Career Coach",
@@ -53,7 +53,7 @@ export const resumeSections: { id: string; title: string; entries: ResumeEntry[]
         bullets: [
           "Conduct 1:1 resume reviews and mock interviews, and provide career guidance to students",
           "Facilitate workshops and deliver 3+ presentations per semester on professional and career readiness",
-          "Collaborate with student workers and career staff to improve coaching strategies and interview preparation resources",
+          "Collaborate with student workers and career staff to improve coaching strategies and interview prep resources",
         ],
         context: "Alongside technical work, I support students through resume and cover letter reviews, mock interviews, professional presentations, and tabling for CCES.",
       },
@@ -95,12 +95,12 @@ export const resumeSections: { id: string; title: string; entries: ResumeEntry[]
   {
     id: "activities", title: "Leadership",
     entries: [{
-      id: "shpe-president", title: "President", organization: "Society of Hispanic Professional Engineers (SHPE)",
+      id: "shpe-president", title: "Co-President", organization: "Society of Hispanic Professional Engineers (SHPE)",
       location: "Oxford, OH", dates: "April 2025 – May 2026", summary: "SHPE · Chapter leadership",
       bullets: [
         "Liaised between the student chapter, National SHPE, and Miami University’s engineering department",
         "Coordinated local events to promote academic excellence and increase engagement for undergraduate STEM",
-        "Doubled chapter membership (9 to 20) via 10+ corporate events, including Essity and Avery Dennison",
+        "Doubled chapter membership (10 to 20) via corporate events, including Essity and Avery Dennison",
       ],
     }],
   },
@@ -109,12 +109,13 @@ export const resumeSections: { id: string; title: string; entries: ResumeEntry[]
     entries: [{
       id: "technical-skills", title: "Tools & Technologies", summary: "Languages, frameworks & developer tools",
       bullets: [
-        "Languages: Java, Python, TypeScript, JavaScript, SQL",
-        "Frameworks & Libraries: Spring Boot, Next.js, Flask, React",
-        "Databases: PostgreSQL, MySQL, Supabase",
+        "Languages: Java, JavaScript, TypeScript, Python, SQL",
+        "Frameworks & Libraries: Spring Boot, Flask, Next.js, React.js, Electron, PyTorch, NumPy",
+        "Databases: PostgreSQL, MySQL",
+        "Testing: JUnit, Playwright, Bruno",
         "Cloud & DevOps: AWS, Docker, Jenkins, Linux",
-        "Developer Tools: REST APIs, Bruno, CI/CD, Git, GitHub, Bitbucket, Jira, Maven, Splunk",
         "AI Tools: GitHub Copilot, MCP, Claude Code, Codex",
+        "Developer Tools: Jira, Confluence, GitHub, Bitbucket, Splunk, REST APIs, CI/CD, Maven, Git",
       ],
     }],
   },
