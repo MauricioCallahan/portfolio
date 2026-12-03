@@ -5,4 +5,5 @@ out/
 .env*
 !.env.example
 
-references.lighthouseci/
+references
+.lighthouseci/
