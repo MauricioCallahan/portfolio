@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "About Me | Portfolio" };
+export const metadata: Metadata = {
+  title: "About Me",
+  description: "Mauricio Callahan is a Computer Science major with a Finance minor at Miami University, interested in where software, financial systems, and people meet.",
+};
 
 export default function Page() {
   return (

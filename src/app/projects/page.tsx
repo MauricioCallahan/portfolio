@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import ProjectCard from "@/components/projects/ProjectCard";
 import { projects } from "@/data/projects";
 
-export const metadata: Metadata = { title: "Projects | Portfolio" };
+export const metadata: Metadata = {
+  title: "Projects",
+  description: "Projects by Mauricio Callahan: the FIRE budgeting app, the Riven Market pricing tool, and Radar Pose.",
+};
 
 export default function Projects() {
   return (

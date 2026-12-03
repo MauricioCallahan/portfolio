@@ -1,16 +1,24 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Container from "@/components/layout/Container";
 import Navbar from "@/components/layout/Navbar";
 import PageTransition from "@/components/layout/PageTransition";
 import Footer from "@/components/layout/Footer";
 import { resumeProfile } from "@/data/resume";
+import { siteDescription, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "A portfolio of projects, experience, skills, and professional development.",
+  metadataBase: new URL(siteUrl),
+  title: { default: `${siteName} | Software Engineer`, template: `%s | ${siteName}` },
+  description: siteDescription,
+  // "./" resolves against each page's own path, so canonical and og:url always agree.
+  alternates: { canonical: "./" },
+  openGraph: { type: "website", siteName, url: "./", locale: "en_US" },
+  twitter: { card: "summary_large_image" },
 };
+
+export const viewport: Viewport = { themeColor: "#ffffeb" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { resumeProfile } from "@/data/resume";
 
 export const metadata: Metadata = {
-  title: "Contact | Portfolio",
+  title: "Contact",
   description:
     "Connect with Mauricio Callahan about software engineering opportunities, projects, and professional connections.",
 };
