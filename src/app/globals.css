@@ -1317,13 +1317,13 @@ body:has(.project-focus[data-phase="restoring-resume"]) .resume-detail[data-proj
   margin-top: 2px;
   font-size: 13px;
   line-height: 1.3;
-  color: var(--color-fog);
+  color: var(--color-fog-text);
 }
 
 .fire-visual figcaption {
   margin-top: 16px;
   font-size: 14px;
-  color: var(--color-fog);
+  color: var(--color-fog-text);
 }
 
 .riven-estimate-visual {
