@@ -969,13 +969,6 @@ body:has(.project-focus[data-phase="restoring-resume"]) .resume-detail[data-proj
 .project-card h2 {
   font-size: 32px;
   line-height: 1.1;
-  text-wrap: balance;
-}
-
-.project-card p {
-  margin-bottom: 24px;
-  line-height: 1.5;
-  text-wrap: pretty;
 }
 
 .project-card:hover {
@@ -1113,8 +1106,7 @@ body:has(.project-focus[data-phase="restoring-resume"]) .resume-detail[data-proj
   font-size: 24px;
 }
 
-.home-technologies,
-.project-technologies {
+.home-technologies {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
