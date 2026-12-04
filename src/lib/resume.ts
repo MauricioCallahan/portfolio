@@ -15,3 +15,8 @@ export function getActiveResumeEntry(entries: EntryPosition[], viewportHeight: n
   }
   return active;
 }
+
+// Slide the centred overview aside before the first section reaches it, leaving room for the slide.
+export function shouldExploreResume(detailsTop: number, overviewBottom: number, viewportHeight: number, clearance = 96) {
+  return detailsTop <= Math.max(viewportHeight * 0.75, overviewBottom + clearance);
+}

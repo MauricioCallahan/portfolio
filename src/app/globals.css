@@ -21,6 +21,25 @@ body {
   line-height: 1.3;
 }
 
+/* Hidden until a keyboard user tabs to it, then it sits above the navbar. */
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 24px;
+  z-index: 30;
+  padding: 8px 16px;
+  border: 2px solid var(--color-vast-ink);
+  border-radius: var(--radius-buttons);
+  color: var(--color-vast-ink);
+  background: var(--color-lumen-cream);
+  font-weight: 500;
+  transform: translateY(calc(-100% - 16px));
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
 .page {
   flex: 1;
   display: grid;
@@ -75,11 +94,13 @@ h1, h2, h3 {
   font-weight: 400;
   line-height: 0.95;
   letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 p {
   margin: 0;
   color: var(--color-charcoal);
+  text-wrap: pretty;
 }
 
 .button {
@@ -104,8 +125,14 @@ p {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-ember-glow);
+  outline: 3px solid var(--color-forest-ink);
   outline-offset: 4px;
+}
+
+/* Ember is too faint against cream for a focus ring; dark surfaces use lavender. */
+.footer :focus-visible,
+.about-fintech :focus-visible {
+  outline-color: var(--color-lavender-whisper);
 }
 
 .badge {
@@ -527,7 +554,6 @@ p {
 .resume-header h1 {
   font-size: clamp(48px, 7vw, 88px);
   line-height: 1.05;
-  text-wrap: balance;
 }
 
 .resume-header h1 em {
@@ -701,6 +727,7 @@ p {
   margin-bottom: 16px;
   font-size: 14px;
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 .resume-organization {
@@ -880,7 +907,7 @@ body:has(.project-focus[data-phase="restoring-resume"]) .resume-detail[data-proj
   }
 
   .is-enhanced .resume-details {
-    margin-top: 70svh;
+    margin-top: max(70svh, var(--resume-overview-height, 0px) + 64px);
   }
 }
 

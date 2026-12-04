@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { resumeProfile, resumeSections, type ResumeEntry } from "@/data/resume";
 import { projects } from "@/data/projects";
-import { getActiveResumeEntry } from "@/lib/resume";
+import { getActiveResumeEntry, shouldExploreResume } from "@/lib/resume";
 import ResumeEntryCard from "./ResumeEntryCard";
 import ProjectFocus, { type ProjectSelection } from "./ProjectFocus";
 
@@ -28,13 +28,17 @@ export default function InteractiveResume() {
 
   useEffect(() => {
     const overview = overviewRef.current;
-    if (!overview || !window.ResizeObserver) {
+    const stage = stageRef.current;
+    if (!overview || !stage || !window.ResizeObserver) {
       setEnhanced(false);
       return;
     }
-    const measure = () => setEnhanced(
-      window.innerWidth >= 1024 && overview.getBoundingClientRect().height <= window.innerHeight - 48,
-    );
+    const measure = () => {
+      const { height } = overview.getBoundingClientRect();
+      // The details column starts below the overview, so the centred overview never covers it.
+      stage.style.setProperty("--resume-overview-height", `${height}px`);
+      setEnhanced(window.innerWidth >= 1024 && height <= window.innerHeight - 48);
+    };
     const observer = new ResizeObserver(measure);
     observer.observe(overview);
     window.addEventListener("resize", measure);
@@ -47,8 +51,10 @@ export default function InteractiveResume() {
 
   useEffect(() => {
     const stage = stageRef.current;
-    if (!stage || enhanced === null || selection) return;
+    const overview = overviewRef.current;
+    if (!stage || !overview || enhanced === null || selection) return;
     const details = Array.from(stage.querySelectorAll<HTMLElement>("[data-resume-entry]"));
+    const firstSection = stage.querySelector<HTMLElement>(".resume-detail-section");
     if (!initialHashAligned.current) {
       details.find(detail => detail.id === window.location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
       initialHashAligned.current = true;
@@ -61,7 +67,13 @@ export default function InteractiveResume() {
         return { id: detail.id, top, bottom };
       });
       setActiveId(getActiveResumeEntry(entries, window.innerHeight));
-      setExploring(Boolean(entries.length && entries[0].top <= window.innerHeight * 0.75));
+      // Where the overview's bottom edge rests once it sticks, so a tall overview below the fold does not trigger early.
+      const stuckTop = parseFloat(getComputedStyle(overview).top) || 0;
+      setExploring(Boolean(firstSection && shouldExploreResume(
+        firstSection.getBoundingClientRect().top,
+        stuckTop + overview.getBoundingClientRect().height,
+        window.innerHeight,
+      )));
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     const observer = window.ResizeObserver ? new ResizeObserver(schedule) : undefined;
