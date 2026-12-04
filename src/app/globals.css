@@ -631,8 +631,6 @@ p {
 
 .resume-overview a[aria-current="location"] {
   border-color: var(--color-vast-ink);
-  border-left-width: 6px;
-  padding-left: 6px;
   background: var(--color-lavender-whisper);
 }
 
