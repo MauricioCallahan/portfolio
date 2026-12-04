@@ -18,11 +18,17 @@ export default function ThemeToggle() {
 
   const toggle = () => {
     const next: Theme = getTheme() === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
     try {
       localStorage.setItem("theme", next);
     } catch {
       // Private browsing can block storage; the switch still applies to this visit.
+    }
+    const apply = () => { document.documentElement.dataset.theme = next; };
+    // A quick crossfade between the two themes, drawn by the browser from snapshots; instant without support or with reduced motion.
+    if (document.startViewTransition && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      document.startViewTransition(apply);
+    } else {
+      apply();
     }
   };
 

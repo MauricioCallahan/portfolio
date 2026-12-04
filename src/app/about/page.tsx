@@ -14,9 +14,12 @@ export default function Page() {
         <div className="about-copy">
           <h1 className="about-title">About <em>me</em></h1>
           <p className="about-intro">
-            I’m Mauricio Callahan, a Computer Science major with a Finance minor
-            at Miami University, graduating in May 2027. I’m interested in where
-            software, financial systems, and people meet.
+            I’m Mauricio Callahan, a Computer Science and Finance student at
+            Miami University, graduating in May 2027. I’m interested in where
+            software and people meet.
+          </p>
+          <p className="about-facts">
+            Miami University ’27 · CS + Finance Minor · Former Payments SWE intern @ JPMorgan Chase
           </p>
         </div>
         <div className="about-photo">

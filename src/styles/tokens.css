@@ -11,6 +11,8 @@
   --color-fog-text: color-mix(in srgb, var(--color-fog) 70%, var(--color-vast-ink));
   --color-charcoal: #222222;
   --color-pure-white: #ffffff;
+  /* Borders: full ink in light mode, a softer tan in dark mode. */
+  --color-line: var(--color-vast-ink);
   --font-eb-garamond: var(--font-eb-garamond-file, "EB Garamond"), Georgia, serif;
   --font-figtree: var(--font-figtree-file, "Figtree"), ui-sans-serif, system-ui, sans-serif;
   --page-max-width: 1200px;
@@ -30,9 +32,10 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --color-vast-ink: #ffffeb;
-  --color-lumen-cream: #1a1a1a;
+  --color-lumen-cream: #242424;
   --color-charcoal: #ececd8;
   --color-lumen-stone: #33332c;
   --color-lavender-whisper: #5b3f75;
   --color-forest-ink: #8fd3c6;
+  --color-line: #77776a;
 }

@@ -28,7 +28,7 @@ body {
   left: 24px;
   z-index: 30;
   padding: 8px 16px;
-  border: 2px solid var(--color-vast-ink);
+  border: 2px solid var(--color-line);
   border-radius: var(--radius-buttons);
   color: var(--color-vast-ink);
   background: var(--color-lumen-cream);
@@ -57,7 +57,7 @@ body {
   min-height: 560px;
   align-content: center;
   padding: clamp(32px, 6vw, 80px);
-  border: 2px solid var(--color-vast-ink);
+  border: 2px solid var(--color-line);
   border-radius: var(--radius-sections);
   background: var(--color-lumen-cream);
 }
@@ -105,7 +105,7 @@ p {
 
 .button {
   padding: 16px 24px;
-  border: 2px solid var(--color-vast-ink);
+  border: 2px solid var(--color-line);
   border-radius: var(--radius-buttons);
   color: var(--color-vast-ink);
   background: var(--color-lavender-whisper);
@@ -149,7 +149,7 @@ p {
 
 .accordion {
   padding-block: 16px;
-  border-bottom: 2px solid var(--color-vast-ink);
+  border-bottom: 2px solid var(--color-line);
 }
 
 .accordion summary {
@@ -169,7 +169,7 @@ p {
   margin: 24px auto 0;
   padding: 8px 16px;
   background: var(--color-lumen-cream);
-  border: 2px solid var(--color-vast-ink);
+  border: 2px solid var(--color-line);
   border-radius: var(--radius-tags);
 }
 
@@ -184,7 +184,7 @@ p {
   margin-left: auto;
   min-height: 44px;
   padding: 8px 16px;
-  border: 2px solid var(--color-vast-ink);
+  border: 2px solid var(--color-line);
   border-radius: var(--radius-buttons);
   color: var(--color-vast-ink);
   background: var(--color-lumen-cream);
@@ -206,7 +206,7 @@ p {
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 2px solid var(--color-vast-ink);
+  border: 2px solid transparent;
   border-radius: var(--radius-buttons);
   color: var(--color-vast-ink);
   background: var(--color-lumen-cream);
@@ -214,6 +214,7 @@ p {
 }
 
 .theme-toggle:hover {
+  border-color: var(--color-line);
   background: var(--color-lavender-whisper);
 }
 
@@ -224,6 +225,13 @@ p {
 
 [data-theme="dark"] .theme-toggle-sun {
   display: block;
+}
+
+/* Theme switch crossfade (see ThemeToggle). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 250ms;
+  animation-timing-function: ease-out;
 }
 
 /* Resets the browser's popover styles; the small-screen menu panel is styled below. */
@@ -255,7 +263,7 @@ p {
     left: 24px;
     flex-direction: column;
     padding: 16px;
-    border: 2px solid var(--color-vast-ink);
+    border: 2px solid var(--color-line);
     border-radius: var(--radius-cards);
     background: var(--color-lumen-cream);
   }
@@ -272,6 +280,12 @@ p {
 @media (min-width: 900px) {
   .navbar-toggle {
     display: none;
+  }
+
+  /* Square, and as tall as the nav links beside it (2px borders + 8px padding + one 1.3 line). */
+  .theme-toggle {
+    width: calc(16px * 1.3 + 20px);
+    height: calc(16px * 1.3 + 20px);
   }
 
   .navbar-links li {
@@ -291,7 +305,7 @@ p {
   width: var(--highlight-width);
   height: var(--highlight-height);
   transform: translate(var(--highlight-x), var(--highlight-y));
-  border: 2px solid var(--color-vast-ink);
+  border: 2px solid var(--color-line);
   border-radius: var(--radius-buttons);
   background: var(--color-lavender-whisper);
   pointer-events: none;
@@ -328,12 +342,20 @@ p {
 
 .navbar-links a:hover {
   background: var(--color-lumen-stone);
-  border-color: var(--color-vast-ink);
+  border-color: var(--color-line);
+}
+
+/* Hovering fades from the resting look to the highlight; leaving is instant. */
+@media (prefers-reduced-motion: no-preference) {
+  .navbar-links a:hover,
+  .theme-toggle:hover {
+    transition: background-color 300ms ease, border-color 300ms ease;
+  }
 }
 
 .navbar-links a[aria-current="page"] {
   background: var(--color-lavender-whisper);
-  border-color: var(--color-vast-ink);
+  border-color: var(--color-line);
 }
 
 .navbar-links[data-highlight] a[aria-current="page"],
@@ -517,14 +539,37 @@ p {
 }
 
 .about-title {
-  margin: 0 0 16px;
-  font-size: clamp(64px, 8vw, 96px);
+  margin: 0 0 8px;
+  font-size: clamp(64px, 10vw, 120px);
+  line-height: 0.85;
+}
+
+.about-hero .about-copy {
+  gap: 24px;
+}
+
+/* One quick-facts bar under the intro: stone in light mode, a faded light pill in dark mode. */
+.about-page .about-facts {
+  max-width: none;
+  padding: 8px 16px;
+  border: 1px solid color-mix(in srgb, var(--color-vast-ink) 12%, transparent);
+  border-radius: var(--radius-tags);
+  color: var(--color-fog-text);
+  background: var(--color-lumen-stone);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+[data-theme="dark"] .about-page .about-facts {
+  border-color: color-mix(in srgb, var(--color-vast-ink) 18%, transparent);
+  background: color-mix(in srgb, var(--color-vast-ink) 6%, transparent);
 }
 
 .about-interest {
   height: 100%;
   padding: 32px;
-  border: 2px solid var(--color-vast-ink);
+  border: 2px solid var(--color-line);
   border-radius: var(--radius-cards);
   background: var(--color-lumen-cream);
 }
@@ -565,7 +610,7 @@ p {
 .about-photo {
   width: 100%;
   max-width: 400px;
-  border: 2px solid var(--color-vast-ink);
+  border: 2px solid var(--color-line);
   border-radius: var(--radius-cards);
   overflow: hidden;
 }
@@ -635,7 +680,7 @@ p {
   max-width: 584px;
   margin-inline: auto;
   padding: 24px;
-  border: 2px solid var(--color-vast-ink);
+  border: 2px solid var(--color-line);
   border-radius: var(--radius-cards);
   background: var(--color-lumen-cream);
 }
@@ -687,12 +732,12 @@ p {
 }
 
 .resume-overview a:hover {
-  border-color: var(--color-vast-ink);
+  border-color: var(--color-line);
   background: var(--color-lumen-stone);
 }
 
 .resume-overview a[aria-current="location"] {
-  border-color: var(--color-vast-ink);
+  border-color: var(--color-line);
   background: var(--color-lavender-whisper);
 }
 
@@ -729,7 +774,7 @@ p {
 
 .resume-detail {
   padding: var(--card-padding);
-  border: 2px solid var(--color-vast-ink);
+  border: 2px solid var(--color-line);
   border-radius: var(--radius-cards);
   scroll-margin-top: 32px;
   overflow-wrap: anywhere;
@@ -800,7 +845,7 @@ p {
 .resume-download {
   margin-top: var(--section-gap);
   padding: clamp(24px, 4vw, 48px);
-  border: 2px solid var(--color-vast-ink);
+  border: 2px solid var(--color-line);
   border-radius: var(--radius-sections);
   background: var(--color-lavender-whisper);
   overflow-wrap: anywhere;
@@ -877,7 +922,7 @@ body:has(.project-focus[data-phase="restoring-resume"]) .resume-detail[data-proj
 
 .project-focus-details {
   padding: var(--card-padding);
-  border: 2px solid var(--color-vast-ink);
+  border: 2px solid var(--color-line);
   border-radius: var(--radius-cards);
   background: var(--color-lumen-cream);
   clip-path: inset(0 0 100% 0);
@@ -971,7 +1016,7 @@ body:has(.project-focus[data-phase="restoring-resume"]) .resume-detail[data-proj
   display: block;
   height: 100%;
   padding: var(--card-padding);
-  border: 2px solid var(--color-vast-ink);
+  border: 2px solid var(--color-line);
   border-radius: var(--radius-cards);
   color: var(--color-vast-ink);
   text-decoration: none;
@@ -1043,7 +1088,7 @@ body:has(.project-focus[data-phase="restoring-resume"]) .resume-detail[data-proj
   position: absolute;
   z-index: -1;
   inset: 0;
-  border: 2px solid var(--color-vast-ink);
+  border: 2px solid var(--color-line);
   border-radius: 40px;
   pointer-events: none;
 }
@@ -1089,6 +1134,11 @@ body:has(.project-focus[data-phase="restoring-resume"]) .resume-detail[data-proj
   border: 0;
   background: transparent;
   padding-bottom: 64px;
+}
+
+/* The short line under the welcome heading sits centred with it (Mauricio's choice over the left-aligned body rule). */
+.home-intro h1 + p {
+  text-align: center;
 }
 
 .home-intro .home-eyebrow {
@@ -1276,7 +1326,7 @@ body:has(.project-focus[data-phase="restoring-resume"]) .resume-detail[data-proj
 .home-photo-card {
   margin: 0;
   overflow: hidden;
-  border: 2px solid var(--color-vast-ink);
+  border: 2px solid var(--color-line);
   border-radius: 40px;
   color: var(--color-lumen-cream);
   background: var(--color-vast-ink);
@@ -1447,7 +1497,7 @@ body:has(.project-focus[data-phase="restoring-resume"]) .resume-detail[data-proj
   max-width: 360px;
   margin: 0;
   padding: 24px;
-  border: 2px solid var(--color-vast-ink);
+  border: 2px solid var(--color-line);
   border-radius: var(--radius-cards);
 }
 
@@ -1511,7 +1561,7 @@ body:has(.project-focus[data-phase="restoring-resume"]) .resume-detail[data-proj
   left: 93%;
   width: 24px;
   height: 24px;
-  border: 2px solid var(--color-vast-ink);
+  border: 2px solid var(--color-line);
   border-radius: var(--radius-tags);
   font-size: 12px;
   font-weight: 700;
@@ -1547,7 +1597,7 @@ body:has(.project-focus[data-phase="restoring-resume"]) .resume-detail[data-proj
   left: 0;
   width: 30px;
   height: 30px;
-  border: 2px solid var(--color-vast-ink);
+  border: 2px solid var(--color-line);
   border-radius: var(--radius-tags);
   font-size: 14px;
   font-weight: 700;
