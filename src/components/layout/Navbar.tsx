@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef, type MouseEvent } from "react";
-import { siteName } from "@/lib/site";
 import { isActivePath } from "@/lib/utils";
 import Container from "./Container";
 
@@ -79,7 +78,6 @@ export default function Navbar() {
   return (
     <nav className="navbar" aria-label="Main navigation">
       <Container className="navbar-inner">
-        <Link className="navbar-wordmark" href="/">{siteName}</Link>
         <button className="navbar-toggle" type="button" popoverTarget="navbar-menu">Menu</button>
         <ul id="navbar-menu" className="navbar-links" ref={listRef} popover="auto" onClick={closeAfterNavigating}>
           {links.map(({ href, label }) => (

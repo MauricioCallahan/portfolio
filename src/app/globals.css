@@ -153,21 +153,8 @@ p {
   gap: 32px;
 }
 
-.navbar-wordmark {
-  padding: 8px;
-  color: var(--color-vast-ink);
-  font-size: 20px;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.navbar-wordmark:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
 .navbar-toggle {
+  margin-left: auto;
   min-height: 44px;
   padding: 8px 16px;
   border: 2px solid var(--color-vast-ink);
@@ -204,17 +191,8 @@ p {
   list-style: none;
 }
 
-/* Wordmark plus five links need about 800px; below 900px the links move into the Menu popover. */
+/* Below 900px the links move into the Menu popover. */
 @media (max-width: 899px) {
-  .navbar-inner {
-    gap: 8px;
-  }
-
-  .navbar-wordmark {
-    padding-inline: 6px;
-    font-size: clamp(16px, 5vw, 20px);
-  }
-
   .navbar-links {
     position: absolute;
     top: var(--menu-top, 96px);
