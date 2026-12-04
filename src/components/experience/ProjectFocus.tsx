@@ -39,7 +39,7 @@ export default function ProjectFocus({ selection, onClose }: { selection: Projec
     const blur = blurRef.current!;
     const overview = document.querySelector<HTMLElement>(".resume-overview")!;
     const source = selection.trigger.closest("article")!;
-    const background = Array.from(document.querySelectorAll<HTMLElement>("body > nav, body > main, body > footer"));
+    const background = Array.from(document.querySelectorAll<HTMLElement>("body > .skip-link, body > nav, body > main, body > footer"));
     const previousInert = background.map(element => element.inert);
     background.forEach(element => { element.inert = true; });
     const originalMinHeight = document.body.style.minHeight;

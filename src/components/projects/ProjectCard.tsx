@@ -16,9 +16,9 @@ export default function ProjectCard({ slug, title }: { slug: string; title: stri
   return (
     <li>
       <Link className="project-card" href={`/projects/${slug}`}>
-        {Art && <div className="project-card-art"><Art /></div>}
+        {Art && <div className="project-card-art" aria-hidden="true"><Art /></div>}
         <h2>{title}</h2>
-        <span>View project &rarr;</span>
+        <span>View project <span aria-hidden="true">&rarr;</span></span>
       </Link>
     </li>
   );

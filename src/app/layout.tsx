@@ -30,6 +30,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body>
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <Navbar />
         <main id="main-content" className="page">
           <Container><PageTransition>{children}</PageTransition></Container>
