@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { EB_Garamond, Figtree } from "next/font/google";
+import { themeScript } from "@/lib/theme";
 import type { ReactNode } from "react";
 import Container from "@/components/layout/Container";
 import Navbar from "@/components/layout/Navbar";
@@ -18,16 +20,23 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#ffffeb" };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffeb" },
+    { media: "(prefers-color-scheme: dark)", color: "#1a1a1a" },
+  ],
+};
+
+// Downloaded at build time and served from this site, with size-matched fallbacks so text does not jump when they load.
+const garamond = EB_Garamond({ subsets: ["latin"], weight: "400", variable: "--font-eb-garamond-file" });
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree-file" });
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    // The theme script sets data-theme before React loads, so the server markup differs on purpose.
+    <html lang="en" className={`${garamond.variable} ${figtree.variable}`} suppressHydrationWarning>
       <head>
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400&family=Figtree:wght@400;500;600;700&display=swap"
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
         <a className="skip-link" href="#main-content">Skip to content</a>

@@ -1,20 +1,25 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { resumeProfile, resumeSections, type ResumeEntry } from "@/data/resume";
 import { projects } from "@/data/projects";
 import { getActiveResumeEntry, shouldExploreResume } from "@/lib/resume";
+import { getEntrySide, getPreviousPath } from "@/lib/navigation";
+import { useSlidingHighlight } from "@/components/ui/useSlidingHighlight";
 import ResumeEntryCard from "./ResumeEntryCard";
 import ProjectFocus, { type ProjectSelection } from "./ProjectFocus";
 
 export default function InteractiveResume() {
   const stageRef = useRef<HTMLDivElement>(null);
   const overviewRef = useRef<HTMLElement>(null);
+  const entriesNavRef = useRef<HTMLElement>(null);
   const initialHashAligned = useRef(false);
   const [enhanced, setEnhanced] = useState<boolean | null>(null);
   const [exploring, setExploring] = useState(false);
   const [activeId, setActiveId] = useState<string | undefined>();
   const [selection, setSelection] = useState<ProjectSelection | null>(null);
+  const [entered, setEntered] = useState(false);
+  useSlidingHighlight(entriesNavRef, 'a[aria-current="location"]', activeId);
   const closeProject = useCallback(() => setSelection(null), []);
   const exploreProject = (entry: ResumeEntry, trigger: HTMLAnchorElement) => {
     const project = projects.find(project => project.resumeEntryId === entry.id);
@@ -48,6 +53,23 @@ export default function InteractiveResume() {
       window.removeEventListener("resize", measure);
     };
   }, []);
+
+  // Once the layout is known, the overview slides in from the side of the tab the visitor came from.
+  // Runs before paint; the overview's own transition stays off until this entrance has started.
+  useLayoutEffect(() => {
+    const overview = overviewRef.current;
+    if (enhanced === null || entered || !overview) return;
+    if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      const fromRight = getEntrySide(getPreviousPath(), window.location.pathname) === "right";
+      // Wide screens slide a whole column (0 is the left column); narrow screens slide a short way and fade in.
+      const start = enhanced
+        ? { transform: `translateX(${fromRight ? "calc(100% + 32px)" : "0px"})` }
+        : { transform: `translateX(${fromRight ? 48 : -48}px)`, opacity: 0 };
+      // With one keyframe the animation ends wherever the CSS puts the overview, even if that changes mid-slide.
+      overview.animate([start], { duration: 300, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+    }
+    setEntered(true);
+  }, [enhanced, entered]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -99,11 +121,11 @@ export default function InteractiveResume() {
         <a className="button resume-open" href={resumeProfile.pdfHref} target="_blank" rel="noopener noreferrer">Open PDF <span aria-hidden="true">↗</span></a>
       </header>
 
-      <div ref={stageRef} className={`resume-stage${enhanced ? " is-enhanced" : ""}${exploring ? " is-exploring" : ""}`}>
+      <div ref={stageRef} className={`resume-stage${enhanced ? " is-enhanced" : ""}${exploring ? " is-exploring" : ""}${entered ? " has-entered" : ""}`}>
         <aside ref={overviewRef} className="resume-overview" aria-labelledby="resume-overview-heading">
           <h2 id="resume-overview-heading">{resumeProfile.name}</h2>
           <p className="resume-overview-caption">At a glance · Select an entry to explore</p>
-          <nav aria-label="Resume entries">
+          <nav ref={entriesNavRef} className="sliding-highlight" aria-label="Resume entries">
             {resumeSections.map(section => (
               <div className="resume-overview-group" key={section.id}>
                 <h3>{section.title}</h3>

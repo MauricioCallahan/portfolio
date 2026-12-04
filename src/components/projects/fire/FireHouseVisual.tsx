@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 // FIRE's house reacts to spending, from clean to burned down (see the FIRE README).
 const STATES = [
   { file: "house-1-clean.svg", name: "On budget", note: "Every bucket has room left." },
@@ -12,7 +14,7 @@ export default function FireHouseVisual() {
       <ol className="fire-visual-states">
         {STATES.map(({ file, name, note }) => (
           <li key={file}>
-            <img
+            <Image
               src={`/images/projects/fire/${file}`}
               alt={`FIRE house, ${name.toLowerCase()}`}
               width={280}

@@ -3,16 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef, type MouseEvent } from "react";
-import { isActivePath } from "@/lib/utils";
+import { isActivePath, navLinks } from "@/lib/navigation";
+import { useSlidingHighlight } from "@/components/ui/useSlidingHighlight";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 import Container from "./Container";
-
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About Me" },
-  { href: "/experience", label: "Experience" },
-  { href: "/projects", label: "Projects" },
-  { href: "/contact", label: "Contact" },
-];
 
 // On small screens the link list is a native popover opened by the Menu button,
 // so Escape, outside clicks and focus return come from the browser.
@@ -23,32 +17,7 @@ const closeMenu = (list: HTMLElement) => {
 export default function Navbar() {
   const pathname = usePathname();
   const listRef = useRef<HTMLUListElement>(null);
-
-  useLayoutEffect(() => {
-    const list = listRef.current;
-    if (!list) return;
-
-    const update = () => {
-      // A closed mobile menu has no layout: keep the last position so the highlight slides on open.
-      if (!list.offsetWidth) return;
-      const active = list.querySelector<HTMLAnchorElement>('a[aria-current="page"]');
-      if (!active) {
-        delete list.dataset.highlight;
-        return;
-      }
-      list.style.setProperty("--nav-x", `${active.offsetLeft}px`);
-      list.style.setProperty("--nav-y", `${active.offsetTop}px`);
-      list.style.setProperty("--nav-width", `${active.offsetWidth}px`);
-      list.style.setProperty("--nav-height", `${active.offsetHeight}px`);
-      list.dataset.highlight = "true";
-    };
-
-    update();
-    const observer = new ResizeObserver(update);
-    observer.observe(list);
-    list.querySelectorAll("a").forEach((link) => observer.observe(link));
-    return () => observer.disconnect();
-  }, [pathname]);
+  useSlidingHighlight(listRef, 'a[aria-current="page"]', pathname);
 
   useLayoutEffect(() => {
     const list = listRef.current;
@@ -79,8 +48,8 @@ export default function Navbar() {
     <nav className="navbar" aria-label="Main navigation">
       <Container className="navbar-inner">
         <button className="navbar-toggle" type="button" popoverTarget="navbar-menu">Menu</button>
-        <ul id="navbar-menu" className="navbar-links" ref={listRef} popover="auto" onClick={closeAfterNavigating}>
-          {links.map(({ href, label }) => (
+        <ul id="navbar-menu" className="navbar-links sliding-highlight" ref={listRef} popover="auto" onClick={closeAfterNavigating}>
+          {navLinks.map(({ href, label }) => (
             <li key={href}>
               <Link href={href} aria-current={isActivePath(pathname, href) ? "page" : undefined}>
                 {label}
@@ -88,6 +57,7 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
+        <ThemeToggle />
       </Container>
     </nav>
   );
