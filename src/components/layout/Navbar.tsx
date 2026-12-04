@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, type MouseEvent } from "react";
 import { isActivePath } from "@/lib/utils";
 import Container from "./Container";
 
@@ -14,6 +14,12 @@ const links = [
   { href: "/contact", label: "Contact" },
 ];
 
+// On small screens the link list is a native popover opened by the Menu button,
+// so Escape, outside clicks and focus return come from the browser.
+const closeMenu = (list: HTMLElement) => {
+  if (list.matches(":popover-open")) list.hidePopover();
+};
+
 export default function Navbar() {
   const pathname = usePathname();
   const listRef = useRef<HTMLUListElement>(null);
@@ -23,6 +29,8 @@ export default function Navbar() {
     if (!list) return;
 
     const update = () => {
+      // A closed mobile menu has no layout: keep the last position so the highlight slides on open.
+      if (!list.offsetWidth) return;
       const active = list.querySelector<HTMLAnchorElement>('a[aria-current="page"]');
       if (!active) {
         delete list.dataset.highlight;
@@ -42,10 +50,36 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, [pathname]);
 
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+
+    // The menu opens in the top layer, so place it under the navbar wherever the page is scrolled.
+    const place = (event: Event) => {
+      if ((event as ToggleEvent).newState !== "open") return;
+      const navBottom = list.closest("nav")!.getBoundingClientRect().bottom;
+      list.style.setProperty("--menu-top", `${navBottom + window.scrollY + 8}px`);
+    };
+    const wide = window.matchMedia("(min-width: 900px)");
+    const closeOnWide = () => wide.matches && closeMenu(list);
+
+    list.addEventListener("beforetoggle", place);
+    wide.addEventListener("change", closeOnWide);
+    return () => {
+      list.removeEventListener("beforetoggle", place);
+      wide.removeEventListener("change", closeOnWide);
+    };
+  }, []);
+
+  const closeAfterNavigating = (event: MouseEvent<HTMLUListElement>) => {
+    if ((event.target as Element).closest("a")) closeMenu(event.currentTarget);
+  };
+
   return (
     <nav className="navbar" aria-label="Main navigation">
-      <Container>
-        <ul className="navbar-links" ref={listRef}>
+      <Container className="navbar-inner">
+        <button className="navbar-toggle" type="button" popoverTarget="navbar-menu">Menu</button>
+        <ul id="navbar-menu" className="navbar-links" ref={listRef} popover="auto" onClick={closeAfterNavigating}>
           {links.map(({ href, label }) => (
             <li key={href}>
               <Link href={href} aria-current={isActivePath(pathname, href) ? "page" : undefined}>

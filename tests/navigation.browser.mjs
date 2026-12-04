@@ -15,7 +15,14 @@ try {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
 
-  const aligned = () => page.waitForFunction(() => {
+  // Below 768px the links live in a popover menu: open it before measuring or clicking them.
+  const menu = page.getByRole("button", { name: "Menu" });
+  const openMenu = async () => {
+    const isOpen = await page.locator(".navbar-links").evaluate((list) => list.matches(":popover-open"));
+    if (!isOpen && await menu.isVisible()) await menu.click();
+  };
+
+  const aligned = async () => { await openMenu(); await page.waitForFunction(() => {
     const list = document.querySelector(".navbar-links");
     const active = list.querySelector('a[aria-current="page"]');
     const highlight = getComputedStyle(list, "::before");
@@ -25,7 +32,7 @@ try {
       Math.abs(transform.m42 - active.offsetTop) < 1 &&
       Math.abs(parseFloat(highlight.width) - active.offsetWidth) < 1 &&
       Math.abs(parseFloat(highlight.height) - active.offsetHeight) < 1;
-  });
+  }); };
 
   const navBounds = () => page.evaluate(() =>
     [...document.querySelectorAll(".navbar, .navbar-links a")].map((element) => {
@@ -79,6 +86,22 @@ try {
       "the highlight should slide between navigation items");
   }
 
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto("http://127.0.0.1:3000/about");
+  await menu.click();
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator(".navbar-links").evaluate((list) => list.matches(":popover-open")), false,
+    "Escape should close the mobile menu");
+  assert.equal(await page.evaluate(() => document.activeElement.textContent), "Menu",
+    "closing the mobile menu should return focus to its button");
+  await menu.click();
+  await page.locator('.navbar-links a[href="/contact"]').click();
+  await page.waitForURL("**/contact");
+  assert.equal(await page.locator(".navbar-links").evaluate((list) => list.matches(":popover-open")), false,
+    "choosing a link should close the mobile menu");
+  assert.ok(await page.locator(".navbar").evaluate((nav) => nav.getBoundingClientRect().height < 80),
+    "the mobile navbar should fit on one row");
+
   await page.goto("http://127.0.0.1:3000/projects/fire");
   await aligned();
   assert.equal(await page.locator('.navbar-links a[aria-current="page"]').textContent(), "Projects");
@@ -108,7 +131,7 @@ try {
   await page.goto("http://127.0.0.1:3000/missing");
   await page.waitForFunction(() => !document.querySelector(".navbar-links").hasAttribute("data-highlight"));
   assert.deepEqual(errors, []);
-  console.log("Transition checks passed: desktop, wrapped mobile, history, nested routes, resize, rapid navigation, keyboard, page fades, reduced motion, and unmatched routes.");
+  console.log("Transition checks passed: desktop, mobile menu, history, nested routes, resize, rapid navigation, keyboard, page fades, reduced motion, and unmatched routes.");
 } finally {
   await browser.close();
 }

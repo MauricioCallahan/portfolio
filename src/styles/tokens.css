@@ -7,6 +7,8 @@
   --color-ember-glow: #ffa946;
   --color-lumen-stone: #e4e4d0;
   --color-fog: #8a8a80;
+  /* Fog is 3.4:1 on cream, so small text uses this darker mix of the same neutrals (5.5:1, passes WCAG AA). */
+  --color-fog-text: color-mix(in srgb, var(--color-fog) 70%, var(--color-vast-ink));
   --color-charcoal: #222222;
   --color-pure-white: #ffffff;
   --font-eb-garamond: "EB Garamond", Georgia, serif;
