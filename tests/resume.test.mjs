@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { existsSync, readFileSync } from "node:fs";
 import { resumeProfile, resumeSections } from "../src/data/resume.ts";
-import { getActiveResumeEntry, getProjectFocusTransform } from "../src/lib/resume.ts";
+import { getActiveResumeEntry, getProjectFocusTransform, shouldExploreResume } from "../src/lib/resume.ts";
 import { projects } from "../src/data/projects.ts";
 
 test("each project maps to its existing resume anchor and has usable shared details", () => {
@@ -181,4 +181,13 @@ test("dismissal before movement starts does not rewind an untouched animation fr
   assert.equal(s.completed(), 1);
   assert.deepEqual(s.phases, ["moving-card", "returning-card", "restoring-resume"]);
   s.controller.dispose();
+});
+
+test("the overview slides aside before the first section reaches its bottom edge", () => {
+  // Short overview: the usual three-quarter-screen trigger applies.
+  assert.equal(shouldExploreResume(700, 400, 800), false);
+  assert.equal(shouldExploreResume(600, 400, 800), true);
+  // Tall overview: slide out while the section is still below it.
+  assert.equal(shouldExploreResume(850, 776, 800), true);
+  assert.equal(shouldExploreResume(900, 776, 800), false);
 });

@@ -882,7 +882,7 @@ body:has(.project-focus[data-phase="restoring-resume"]) .resume-detail[data-proj
   }
 
   .is-enhanced .resume-details {
-    margin-top: 70svh;
+    margin-top: max(70svh, var(--resume-overview-height, 0px) + 64px);
   }
 }
 
