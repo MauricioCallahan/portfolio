@@ -28,7 +28,8 @@
 }
 
 /* Dark mode swaps cream and near-black, so dark chambers become cream ones and the page keeps its alternation.
-   Lavender and forest are deepened or lightened so text on them stays readable once ink turns cream. */
+   Lavender and forest are deepened or lightened so text on them stays readable once ink turns cream.
+   The muted purple and the grey border are approved exceptions to the design reference (see references/design.md). */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --color-vast-ink: #ffffeb;

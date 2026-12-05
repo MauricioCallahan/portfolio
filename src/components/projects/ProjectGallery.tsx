@@ -13,6 +13,13 @@ const GitHubIcon = () => (
   </svg>
 );
 
+// Drawn arrow, same 2px stroke as the close icon.
+const ArrowIcon = () => (
+  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M7 17 17 7M8 7h9v9" />
+  </svg>
+);
+
 const newTab = "(opens in a new tab or window)";
 
 function openDialog(dialogs: Map<string, HTMLDialogElement>, slug: string) {
@@ -59,7 +66,7 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
               </ul>
               <div className="project-actions">
                 <button className="button project-details-button" type="button" aria-haspopup="dialog" aria-label={`${project.title} details`} onClick={() => open(project.slug)}>
-                  Details <span aria-hidden="true">↗</span>
+                  Details <ArrowIcon />
                 </button>
                 <a className="project-repo" href={project.repo} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} code on GitHub ${newTab}`} title={`${project.title} on GitHub`}>
                   <GitHubIcon />
@@ -94,7 +101,7 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
                   </div>
                   <p className="project-dialog-intro">{project.intro}</p>
                   <a className="button project-dialog-repo" href={project.repo} target="_blank" rel="noopener noreferrer">
-                    {project.repoLabel} <span aria-hidden="true">↗</span><span className="visually-hidden"> {newTab}</span>
+                    {project.repoLabel} <ArrowIcon /><span className="visually-hidden"> {newTab}</span>
                   </a>
                   <ul className="project-tech" aria-label="Technologies">
                     {project.technologies.map(technology => <li key={technology}>{technology}</li>)}

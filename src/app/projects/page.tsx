@@ -13,6 +13,7 @@ export default function Projects() {
       <header className="projects-intro">
         <p className="projects-eyebrow">Projects</p>
         <h1 id="projects-title">Things I built.</h1>
+        <p className="projects-lede">A pricing tool, a desktop helper and a radar model. Open any card for the full story.</p>
       </header>
       <p className="projects-label" aria-hidden="true">Highlighted</p>
       <ProjectGallery projects={projects} />
