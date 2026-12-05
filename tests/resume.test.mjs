@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { existsSync, readFileSync } from "node:fs";
-import { resumeProfile, resumeSections } from "../src/data/resume.ts";
+import { resumeSections } from "../src/data/resume.ts";
+import { pdfHref } from "../src/lib/site.ts";
 import { getActiveResumeEntry, getProjectFocusTransform, shouldExploreResume } from "../src/lib/resume.ts";
 import { projects } from "../src/data/projects.ts";
 
@@ -42,7 +43,7 @@ test("resume overview and details share unique entries in the PDF's order", () =
     assert.ok(entry.title && entry.summary && entry.bullets.length);
     if (entry.projectHref) assert.ok(projects.some(project => entry.projectHref === `/projects#${project.slug}`));
   }
-  const pdf = readFileSync(new URL(`../public${resumeProfile.pdfHref}`, import.meta.url));
+  const pdf = readFileSync(new URL(`../public${pdfHref}`, import.meta.url));
   assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
 });
 

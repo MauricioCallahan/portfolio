@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { resumeProfile, resumeSections, type ResumeEntry } from "@/data/resume";
+import { resumeSections, type ResumeEntry } from "@/data/resume";
 import { projects } from "@/data/projects";
+import { information, pdfHref } from "@/lib/site";
 import { getActiveResumeEntry, shouldExploreResume } from "@/lib/resume";
 import { getEntrySide, getPreviousPath } from "@/lib/navigation";
 import { useSlidingHighlight } from "@/components/ui/useSlidingHighlight";
@@ -118,12 +119,12 @@ export default function InteractiveResume() {
       <header className="resume-header page-intro">
         <h1>The work,<br /><em>and the story behind it.</em></h1>
         <p>Explore my education, experience, and projects. Follow the details as you scroll, or choose an entry to jump in.</p>
-        <a className="button resume-open" href={resumeProfile.pdfHref} target="_blank" rel="noopener noreferrer">Open PDF <span aria-hidden="true">↗</span></a>
+        <a className="button resume-open" href={pdfHref} target="_blank" rel="noopener noreferrer">Open PDF <span aria-hidden="true">↗</span></a>
       </header>
 
       <div ref={stageRef} className={`resume-stage${enhanced ? " is-enhanced" : ""}${exploring ? " is-exploring" : ""}${entered ? " has-entered" : ""}`}>
         <aside ref={overviewRef} className="resume-overview" aria-labelledby="resume-overview-heading">
-          <h2 id="resume-overview-heading">{resumeProfile.name}</h2>
+          <h2 id="resume-overview-heading">{information.name}</h2>
           <p className="resume-overview-caption">At a glance · Select an entry to explore</p>
           <nav ref={entriesNavRef} className="sliding-highlight" aria-label="Resume entries">
             {resumeSections.map(section => (
@@ -160,7 +161,7 @@ export default function InteractiveResume() {
         <p className="resume-eyebrow">Take it with you</p>
         <h2 id="resume-download-heading">The resume, on paper.</h2>
         <p>Keep a copy of my resume.</p>
-        <a className="button" href={resumeProfile.pdfHref} download>Download PDF <span aria-hidden="true">↓</span></a>
+        <a className="button" href={pdfHref} download>Download PDF <span aria-hidden="true">↓</span></a>
       </footer>
       {selection && <ProjectFocus selection={selection} onClose={closeProject} />}
     </section>

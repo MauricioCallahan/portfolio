@@ -12,14 +12,6 @@ export type ResumeEntry = {
   projectHref?: string;
 };
 
-export const resumeProfile = {
-  name: "Mauricio S. Callahan",
-  email: "mauricioscallahan@outlook.com",
-  phone: "+1 (419) 310-8995",
-  github: "https://github.com/MauricioCallahan",
-  pdfHref: "/images/profile/Resume.pdf",
-};
-
 export const resumeSections: { id: string; title: string; entries: ResumeEntry[] }[] = [
   {
     id: "education", title: "Education",

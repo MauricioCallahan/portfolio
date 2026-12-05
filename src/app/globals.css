@@ -147,22 +147,6 @@ p {
   letter-spacing: 0.025em;
 }
 
-.accordion {
-  padding-block: 16px;
-  border-bottom: 2px solid var(--color-line);
-}
-
-.accordion summary {
-  font-size: 20px;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.accordion-content {
-  margin-top: var(--element-gap);
-  color: var(--color-charcoal);
-}
-
 .navbar {
   width: calc(100% - 48px);
   max-width: var(--page-max-width);
