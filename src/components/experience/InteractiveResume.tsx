@@ -1,14 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { resumeSections, type ResumeEntry } from "@/data/resume";
-import { projects } from "@/data/projects";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { resumeSections } from "@/data/resume";
 import { information, pdfHref } from "@/lib/site";
 import { getActiveResumeEntry, shouldExploreResume } from "@/lib/resume";
 import { getEntrySide, getPreviousPath } from "@/lib/navigation";
 import { useSlidingHighlight } from "@/components/ui/useSlidingHighlight";
 import ResumeEntryCard from "./ResumeEntryCard";
-import ProjectFocus, { type ProjectSelection } from "./ProjectFocus";
 
 export default function InteractiveResume() {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -18,19 +16,8 @@ export default function InteractiveResume() {
   const [enhanced, setEnhanced] = useState<boolean | null>(null);
   const [exploring, setExploring] = useState(false);
   const [activeId, setActiveId] = useState<string | undefined>();
-  const [selection, setSelection] = useState<ProjectSelection | null>(null);
   const [entered, setEntered] = useState(false);
   useSlidingHighlight(entriesNavRef, 'a[aria-current="location"]', activeId);
-  const closeProject = useCallback(() => setSelection(null), []);
-  const exploreProject = (entry: ResumeEntry, trigger: HTMLAnchorElement) => {
-    const project = projects.find(project => project.resumeEntryId === entry.id);
-    const card = trigger.closest("article");
-    if (!project || !card) {
-      window.location.assign(trigger.href);
-      return;
-    }
-    setSelection({ entry, project, trigger, source: card.getBoundingClientRect(), scrollX: window.scrollX, scrollY: window.scrollY });
-  };
 
   useEffect(() => {
     const overview = overviewRef.current;
@@ -75,7 +62,7 @@ export default function InteractiveResume() {
   useEffect(() => {
     const stage = stageRef.current;
     const overview = overviewRef.current;
-    if (!stage || !overview || enhanced === null || selection) return;
+    if (!stage || !overview || enhanced === null) return;
     const details = Array.from(stage.querySelectorAll<HTMLElement>("[data-resume-entry]"));
     const firstSection = stage.querySelector<HTMLElement>(".resume-detail-section");
     if (!initialHashAligned.current) {
@@ -112,7 +99,7 @@ export default function InteractiveResume() {
       window.removeEventListener("resize", schedule);
       window.removeEventListener("hashchange", schedule);
     };
-  }, [enhanced, selection]);
+  }, [enhanced]);
 
   return (
     <section className="resume-page">
@@ -150,7 +137,7 @@ export default function InteractiveResume() {
             <section className="resume-detail-section" key={section.id} aria-labelledby={`section-${section.id}`}>
               <h2 id={`section-${section.id}`}>{section.title}</h2>
               {section.entries.map(entry => (
-                <ResumeEntryCard key={entry.id} entry={entry} selected={selection?.entry.id === entry.id} onExplore={exploreProject} />
+                <ResumeEntryCard key={entry.id} entry={entry} />
               ))}
             </section>
           ))}
@@ -163,7 +150,6 @@ export default function InteractiveResume() {
         <p>Keep a copy of my resume.</p>
         <a className="button" href={pdfHref} download>Download PDF <span aria-hidden="true">↓</span></a>
       </footer>
-      {selection && <ProjectFocus selection={selection} onClose={closeProject} />}
     </section>
   );
 }

@@ -1,4 +1,4 @@
-// Shown as cards on /projects; each card opens a pop-up with the sections. The Experience page reuses the sections.
+// Shown as cards on /projects; each card opens a pop-up with the sections. resumeEntryId names the Experience entry whose Explore project link opens it.
 export const projects = [
   {
     slug: "riven-market", title: "Riven Market", resumeEntryId: "riven-market", year: "2026",
