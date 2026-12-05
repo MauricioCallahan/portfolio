@@ -1,0 +1,207 @@
+/* Floating navigation pill, theme toggle and the sliding highlight. */
+.navbar {
+  width: calc(100% - 48px);
+  max-width: var(--page-max-width);
+  margin: 24px auto 0;
+  padding: 8px 16px;
+  background: var(--color-lumen-cream);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-tags);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.navbar-toggle {
+  margin-left: auto;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-buttons);
+  color: var(--color-vast-ink);
+  background: var(--color-lumen-cream);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.navbar-toggle:hover,
+.navbar:has(.navbar-links:popover-open) .navbar-toggle {
+  background: var(--color-lavender-whisper);
+}
+
+/* Sun or moon button at the right end of the navbar; it shows the theme a press switches to. */
+.theme-toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--radius-buttons);
+  color: var(--color-vast-ink);
+  background: var(--color-lumen-cream);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-line);
+  background: var(--color-lavender-whisper);
+}
+
+.theme-toggle-sun,
+[data-theme="dark"] .theme-toggle-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle-sun {
+  display: block;
+}
+
+/* Theme switch crossfade (see ThemeToggle). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 250ms;
+  animation-timing-function: ease-out;
+}
+
+/* Resets the browser's popover styles; the small-screen menu panel is styled below. */
+.navbar-links {
+  position: relative;
+  isolation: isolate;
+  inset: auto;
+  display: flex;
+  flex: 1;
+  justify-content: space-evenly;
+  gap: var(--space-8);
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  list-style: none;
+}
+
+/* Below 900px the links move into the Menu popover. */
+@media (max-width: 899px) {
+  .navbar-links {
+    position: absolute;
+    top: var(--menu-top, 96px);
+    right: 24px;
+    left: 24px;
+    flex-direction: column;
+    padding: var(--space-16);
+    border: 2px solid var(--color-line);
+    border-radius: var(--radius-cards);
+    background: var(--color-lumen-cream);
+  }
+
+  .navbar-links:not(:popover-open) {
+    display: none;
+  }
+
+  .navbar-links a {
+    padding-block: 12px;
+  }
+}
+
+@media (min-width: 900px) {
+  .navbar-toggle {
+    display: none;
+  }
+
+  /* Square, and as tall as the nav links beside it (2px borders + 8px padding + one 1.3 line). */
+  .theme-toggle {
+    width: calc(16px * 1.3 + 20px);
+    height: calc(16px * 1.3 + 20px);
+  }
+
+  .navbar-links li {
+    flex: 1;
+    text-align: center;
+  }
+}
+
+/* A lavender box that glides to the active link (see useSlidingHighlight). Only this small box moves. */
+.sliding-highlight[data-highlight]::before {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: var(--highlight-width);
+  height: var(--highlight-height);
+  transform: translate(var(--highlight-x), var(--highlight-y));
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-buttons);
+  background: var(--color-lavender-whisper);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sliding-highlight[data-highlight]::before {
+    transition: transform 350ms var(--ease-glide),
+      width 350ms var(--ease-glide),
+      height 350ms var(--ease-glide);
+  }
+
+  .page-transition {
+    animation: page-arrive 200ms ease-out;
+  }
+}
+
+@keyframes page-arrive {
+  from { opacity: 0.8; }
+  to { opacity: 1; }
+}
+
+.navbar-links a {
+  display: block;
+  padding: 8px 12px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-buttons);
+  color: var(--color-vast-ink);
+  font-size: var(--text-body-sm);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navbar-links a:hover {
+  background: var(--color-lumen-stone);
+  border-color: var(--color-line);
+}
+
+/* Hovering fades from the resting look to the highlight; leaving is instant. */
+@media (prefers-reduced-motion: no-preference) {
+  .navbar-links a:hover,
+  .theme-toggle:hover {
+    transition: background-color 300ms ease, border-color 300ms ease;
+  }
+}
+
+.navbar-links a[aria-current="page"] {
+  background: var(--color-lavender-whisper);
+  border-color: var(--color-line);
+}
+
+.navbar-links[data-highlight] a[aria-current="page"],
+.resume-overview nav[data-highlight] a[aria-current="location"] {
+  background: transparent;
+  border-color: transparent;
+}
+
+@media (max-width: 640px) {
+  .navbar {
+    border-radius: var(--radius-cards);
+  }
+}

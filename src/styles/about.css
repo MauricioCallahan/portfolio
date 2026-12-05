@@ -1,0 +1,144 @@
+/* About Me page. */
+.about-page {
+  display: grid;
+  gap: var(--space-64);
+}
+
+.about-hero,
+.about-interest-grid,
+.about-fintech,
+.about-leadership {
+  display: grid;
+  align-items: start;
+  gap: var(--space-32);
+}
+
+.about-hero {
+  align-items: center;
+}
+
+.about-copy {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.about-page p {
+  max-width: 55ch;
+  font-size: var(--text-body);
+  line-height: 1.5;
+  color: inherit;
+}
+
+.about-page .about-intro {
+  font-size: var(--text-subheading);
+}
+
+.about-page h2 {
+  font-size: clamp(40px, 5vw, 64px);
+}
+
+.about-interests > h2 {
+  margin-bottom: var(--space-32);
+}
+
+.about-title {
+  margin: 0 0 8px;
+  font-size: clamp(64px, 10vw, 120px);
+  line-height: 0.85;
+}
+
+.about-hero .about-copy {
+  gap: var(--space-24);
+}
+
+/* One quick-facts bar under the intro: stone in light mode, a faded light pill in dark mode. */
+.about-page .about-facts {
+  max-width: none;
+  padding: 8px 16px;
+  border: 1px solid color-mix(in srgb, var(--color-vast-ink) 12%, transparent);
+  border-radius: var(--radius-tags);
+  color: var(--color-fog-text);
+  background: var(--color-lumen-stone);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+[data-theme="dark"] .about-page .about-facts {
+  border-color: color-mix(in srgb, var(--color-vast-ink) 18%, transparent);
+  background: color-mix(in srgb, var(--color-vast-ink) 6%, transparent);
+}
+
+.about-interest {
+  height: 100%;
+  padding: var(--space-32);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-cards);
+  background: var(--color-lumen-cream);
+}
+
+.about-interest h3 {
+  font-size: 40px;
+}
+
+.about-interest-finance {
+  background: var(--color-lavender-whisper);
+}
+
+.about-fintech {
+  padding: clamp(24px, 5vw, 64px);
+  border-radius: 40px;
+  color: var(--color-lumen-cream);
+  background: var(--color-vast-ink);
+}
+
+.about-fintech .button {
+  display: inline-block;
+  margin-top: var(--space-8);
+  text-decoration: none;
+}
+
+.about-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-forest-ink);
+  font-size: var(--text-caption);
+  font-weight: 500;
+}
+
+.about-photo {
+  width: 100%;
+  max-width: 400px;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-cards);
+  overflow: hidden;
+}
+
+.about-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 768px) {
+  .about-hero {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--space-48);
+  }
+
+  .about-interest-grid,
+  .about-fintech,
+  .about-leadership {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-photo {
+    max-width: none;
+  }
+}

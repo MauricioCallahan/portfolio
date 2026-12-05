@@ -15,6 +15,20 @@
   --color-line: var(--color-vast-ink);
   --font-eb-garamond: var(--font-eb-garamond-file, "EB Garamond"), Georgia, serif;
   --font-figtree: var(--font-figtree-file, "Figtree"), ui-sans-serif, system-ui, sans-serif;
+  /* Type scale from the design reference (Figtree sizes; display sizes stay fluid per page). */
+  --text-caption: 14px;
+  --text-body-sm: 16px;
+  --text-body: 20px;
+  --text-subheading: 24px;
+  --text-heading-sm: 32px;
+  /* Spacing scale: 8px steps. */
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
   --page-max-width: 1200px;
   --section-gap: 80px;
   --card-padding: 32px;

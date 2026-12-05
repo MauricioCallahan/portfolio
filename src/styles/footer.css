@@ -1,0 +1,56 @@
+/* Dark footer band with the contact links. */
+.footer {
+  padding: 48px 24px;
+  color: var(--color-lumen-cream);
+  background: var(--color-vast-ink);
+}
+
+.footer p, .footer a {
+  color: inherit;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-32);
+}
+
+.footer-contact {
+  display: grid;
+  grid-template-columns: min-content;
+  margin-left: auto;
+  text-align: center;
+}
+
+.footer-contact h2 {
+  margin-bottom: var(--space-16);
+  font-size: var(--text-heading-sm);
+  white-space: nowrap;
+}
+
+.footer-socials {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(40px, 1fr));
+  gap: var(--space-8);
+}
+
+.footer-socials a {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  border: 2px solid currentColor;
+  border-radius: var(--radius-buttons);
+}
+
+.footer-socials svg {
+  width: 20px;
+  height: 20px;
+}
+
+.footer-socials a:hover {
+  color: var(--color-vast-ink);
+  border-color: var(--color-lavender-whisper);
+  background: var(--color-lavender-whisper);
+}
