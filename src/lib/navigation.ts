@@ -8,7 +8,6 @@ export const navLinks = [
   { href: "/about", label: "About Me" },
   { href: "/experience", label: "Experience" },
   { href: "/projects", label: "Projects" },
-  { href: "/contact", label: "Contact" },
 ];
 
 const tabIndex = (pathname: string) => navLinks.findIndex(({ href }) => isActivePath(pathname, href));

@@ -17,13 +17,12 @@ test("a page enters from the side of the tab the visitor came from", () => {
   assert.equal(getEntrySide("/about", "/experience"), "left");
   assert.equal(getEntrySide("/projects", "/experience"), "right");
   assert.equal(getEntrySide("/projects/fire", "/experience"), "right");
-  assert.equal(getEntrySide("/contact", "/experience"), "right");
   assert.equal(getEntrySide("/missing", "/experience"), "left");
 });
 
 test("recording paths keeps the previous distinct path", () => {
-  recordPath("/contact");
+  recordPath("/projects");
   recordPath("/experience");
   recordPath("/experience");
-  assert.equal(getPreviousPath(), "/contact");
+  assert.equal(getPreviousPath(), "/projects");
 });

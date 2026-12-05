@@ -53,9 +53,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               </a>
               .
             </p>
-            <section className="footer-contact" aria-labelledby="footer-contact-title">
+            <section id="get-in-touch" className="footer-contact" aria-labelledby="footer-contact-title">
               <h2 id="footer-contact-title">Get in touch</h2>
               <div className="footer-socials">
+                <a href="https://cal.com/mauricio-callahan/15min" target="_blank" rel="noopener noreferrer" aria-label="Schedule a chat (opens in a new tab or window)" title="Schedule a chat (opens in a new tab or window)">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="16" rx="2" />
+                    <path d="M3 10h18M8 3v4M16 3v4" />
+                  </svg>
+                </a>
                 <a href={`mailto:${resumeProfile.email}`} aria-label="Email" title="Email">
                   <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <rect x="3" y="5" width="18" height="14" rx="2" />

@@ -60,13 +60,13 @@ try {
       });
     });
     const nav = page.getByRole("navigation", { name: "Main navigation" });
-    for (const label of ["About Me", "Experience", "Projects", "Contact", "Home"]) {
+    for (const label of ["About Me", "Experience", "Projects", "Home"]) {
       await nav.getByRole("link", { name: label, exact: true }).click();
       await page.waitForFunction((text) =>
         document.querySelector('.navbar-links a[aria-current="page"]')?.textContent === text, label);
       await aligned();
       assert.deepEqual(await navBounds(), initialBounds,
-        "navbar and all five links should keep their position and size on long and short pages");
+        "navbar and all links should keep their position and size on long and short pages");
       assert.equal(await page.evaluate(() => window.navDocument === document), true,
         "navigation should preserve the shared highlight across pages");
       assert.equal(await page.evaluate(() =>
@@ -74,10 +74,10 @@ try {
         window.footerElement === document.querySelector("body > footer")), true,
       "the navbar and footer should persist outside the page fade");
     }
-    assert.ok(await page.evaluate(() => window.pageArrivals >= 5),
+    assert.ok(await page.evaluate(() => window.pageArrivals >= 4),
       "new page content should fade in on each navigation");
     await page.goBack();
-    await page.waitForURL("**/contact");
+    await page.waitForURL("**/projects");
     await aligned();
     await page.goForward();
     await page.waitForURL("http://127.0.0.1:3000/");
@@ -95,8 +95,8 @@ try {
   assert.equal(await page.evaluate(() => document.activeElement.textContent), "Menu",
     "closing the mobile menu should return focus to its button");
   await menu.click();
-  await page.locator('.navbar-links a[href="/contact"]').click();
-  await page.waitForURL("**/contact");
+  await page.locator('.navbar-links a[href="/projects"]').click();
+  await page.waitForURL("**/projects");
   assert.equal(await page.locator(".navbar-links").evaluate((list) => list.matches(":popover-open")), false,
     "choosing a link should close the mobile menu");
   assert.ok(await page.locator(".navbar").evaluate((nav) => nav.getBoundingClientRect().height < 80),
@@ -109,7 +109,7 @@ try {
   await aligned();
 
   await page.evaluate(() => {
-    document.querySelector('.navbar-links a[href="/contact"]').click();
+    document.querySelector('.navbar-links a[href="/projects"]').click();
     requestAnimationFrame(() => document.querySelector('.navbar-links a[href="/about"]').click());
   });
   await page.waitForURL("**/about");
