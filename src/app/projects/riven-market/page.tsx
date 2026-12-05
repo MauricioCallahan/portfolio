@@ -1,19 +1,7 @@
-import type { Metadata } from "next";
-import ProjectPage from "@/components/projects/ProjectPage";
-import RivenEstimateGuide from "@/components/projects/riven-market/RivenEstimateGuide";
-import RivenEstimateVisual from "@/components/projects/riven-market/RivenEstimateVisual";
+import { permanentRedirect } from "next/navigation";
+import { projectHref } from "@/data/projects";
 
-export const metadata: Metadata = {
-  title: "Riven Market",
-  description: "A full-stack pricing tool for Warframe’s player-driven Riven market that estimates a price range with a confidence rating.",
-};
-
+// Project write-ups now open as pop-ups on /projects; old links land on this one.
 export default function Page() {
-  return (
-    <ProjectPage
-      slug="riven-market"
-      visual={<RivenEstimateVisual />}
-      after={{ "What I built": <RivenEstimateGuide /> }}
-    />
-  );
+  permanentRedirect(projectHref("riven-market"));
 }

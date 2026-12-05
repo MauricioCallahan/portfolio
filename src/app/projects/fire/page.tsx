@@ -1,12 +1,6 @@
-import type { Metadata } from "next";
-import ProjectPage from "@/components/projects/ProjectPage";
-import FireHouseVisual from "@/components/projects/fire/FireHouseVisual";
+import { permanentRedirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "FIRE",
-  description: "FIRE! is a budgeting app currently in progress, with a focus on concurrent ledgers and secure APIs.",
-};
-
+// FIRE was retired from the portfolio; old links land on the projects list.
 export default function Page() {
-  return <ProjectPage slug="fire" visual={<FireHouseVisual />} />;
+  permanentRedirect("/projects");
 }

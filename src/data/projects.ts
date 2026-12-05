@@ -1,28 +1,41 @@
+// Shown as cards on /projects; each card opens a pop-up with the sections. The Experience page reuses the sections.
 export const projects = [
   {
-    slug: "fire", title: "FIRE", resumeEntryId: "fire",
+    slug: "riven-market", title: "Riven Market", resumeEntryId: "riven-market", year: "2026",
+    tagline: "Fair prices for a player-run market.",
+    intro: "Fair prices for a player-run market. A solo, full-stack pricing tool for Warframe Riven mods.",
+    technologies: ["React", "TypeScript", "TanStack Query", "Python", "Flask"],
+    repo: "https://github.com/MauricioCallahan/Riven-Market", repoLabel: "View the code on GitHub",
     sections: [
-      { title: "The project", paragraphs: ["FIRE! is a budgeting app currently in progress, with a focus on concurrent ledgers and secure APIs."] },
-      { title: "Keeping the ledger accurate", paragraphs: ["The PostgreSQL ledger uses triggers and ordered row locks to keep totals accurate under concurrent operations.", "Row level security and column level permissions protect user data. Automated SQL tests verify those permissions."] },
-      { title: "Securing the backend", paragraphs: ["A stateless Spring Boot backend validates Supabase authentication tokens. JUnit tests exercise that validation against a mock server."] },
+      { title: "The problem", paragraphs: ["Riven mods on Warframe.market are listed at whatever price sellers like. Two nearly identical rolls can ask 8,000p and 2,000p, so a buyer can’t tell what one is really worth."] },
+      { title: "What I built", paragraphs: ["A React and Flask tool that compares live auctions with similar rolls, trusts validated bids over asking prices, and returns a price range with a confidence rating."] },
     ],
   },
   {
-    slug: "riven-market", title: "Riven Market", resumeEntryId: "riven-market",
+    slug: "promptling", title: "Promptling", resumeEntryId: "promptling", year: "2026",
+    tagline: "A small desktop companion for Windows that lets you chat with Claude from anywhere.",
+    intro: "A small desktop companion for Windows that lets you chat with Claude from anywhere.",
+    technologies: ["Electron", "TypeScript", "Claude Code", "Playwright"],
+    repo: "https://github.com/MauricioCallahan/Promptling", repoLabel: "View the code on GitHub",
     sections: [
-      { title: "What I built", paragraphs: ["A full-stack pricing tool for Warframe’s player-driven Riven market, leveraging the Warframe.market website as its data source.", "Its custom estimator compares similar listings and validates auction bids to produce a price range with a confidence rating."] },
-      { title: "How an estimate takes shape", paragraphs: ["Fetch live auctions for the selected weapon.", "Compare stat rolls and builds, accounting for rerolls and listing age.", "Use validated bids or outlier filtered listing prices to estimate value and confidence."] },
-      { title: "Handling live data", paragraphs: ["Rate limiting, caching, and fallback data keep searches resilient."] },
+      { title: "The problem", paragraphs: ["Asking a quick question meant opening a browser or a full app and losing your place in whatever you were working on."] },
+      { title: "What I built", paragraphs: ["A small Windows companion. One shortcut opens a chat over your work. It runs Claude Code in the background on your existing plan, so there’s no API key, and chats stay on your PC."] },
     ],
   },
   {
-    slug: "radar-pose", title: "Radar Pose", resumeEntryId: "pose-detection",
+    slug: "radar-pose", title: "Radar Pose", resumeEntryId: "pose-detection", year: "2026",
+    tagline: "Body position detector from radar, no camera.",
+    intro: "Body position detector from radar, no camera. A four-person class project in machine learning.",
+    technologies: ["Python", "PyTorch", "NumPy"],
+    repo: "https://github.com/joshakaw/CSE486-PoseDetection", repoLabel: "View the team’s code on GitHub",
     sections: [
-      { title: "The project", paragraphs: ["Working with a four-person team, I trained models to predict 17 body joints from radar data."] },
-      { title: "Preparing the data and models", paragraphs: ["The work included MMVR preprocessing with Gaussian heatmap targets, a custom CNN, and a modified ResNet18."] },
-      { title: "Results and scope", paragraphs: ["The project reached 0.931 PCK@5% on a 200-sample subset. This result describes that subset, rather than a full-dataset evaluation."] },
+      { title: "The problem", paragraphs: ["Radar keeps people private, but its heatmaps don’t look like a person. A model has to find 17 body joints in noisy, low-detail signals."] },
+      { title: "What we built", paragraphs: ["A custom CNN and a modified ResNet-18, trained on MMVR radar frames with one heatmap target per joint. The best model reached 0.931 PCK@5% on a 200-sample subset."] },
+      { title: "My contributions", paragraphs: ["I made training stable: cleaning bad values in the radar input, adding batch normalization, and making the joint output numerically stable."] },
     ],
   },
 ];
 
 export type Project = (typeof projects)[number];
+
+export const projectHref = (slug: string) => `/projects#${slug}`;

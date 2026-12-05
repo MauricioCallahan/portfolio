@@ -12,7 +12,10 @@ test("each project maps to its existing resume anchor and has usable shared deta
   for (const project of projects) {
     const entry = entries.find(entry => entry.id === project.resumeEntryId);
     assert.ok(entry);
-    assert.equal(entry.projectHref, `/projects/${project.slug}`);
+    assert.equal(entry.projectHref, `/projects#${project.slug}`);
+    for (const image of ["cover.png"]) assert.ok(existsSync(new URL(`../public/images/projects/${project.slug}/${image}`, import.meta.url)), `${project.slug}/${image}`);
+    assert.ok(project.title && project.tagline && project.intro && project.technologies.length);
+    assert.match(project.repo, /^https:\/\/github\.com\//);
     assert.ok(project.sections.length);
     for (const section of project.sections) {
       assert.ok(section.title && section.paragraphs.length && section.paragraphs.every(paragraph => paragraph.trim()));
@@ -31,13 +34,13 @@ test("resume overview and details share unique entries in the PDF's order", () =
   const entries = resumeSections.flatMap(section => section.entries);
   assert.deepEqual(resumeSections.map(section => section.id), ["education", "experience", "projects", "activities", "skills"]);
   assert.deepEqual(entries.map(entry => entry.id), [
-    "miami-university", "jpmorgan-chase", "peer-career-coach", "fire",
+    "miami-university", "jpmorgan-chase", "peer-career-coach", "promptling",
     "riven-market", "pose-detection", "shpe-president", "technical-skills",
   ]);
   assert.equal(new Set(entries.map(entry => entry.id)).size, entries.length);
   for (const entry of entries) {
     assert.ok(entry.title && entry.summary && entry.bullets.length);
-    if (entry.projectHref) assert.ok(existsSync(new URL(`../src/app${entry.projectHref}/page.tsx`, import.meta.url)));
+    if (entry.projectHref) assert.ok(projects.some(project => entry.projectHref === `/projects#${project.slug}`));
   }
   const pdf = readFileSync(new URL(`../public${resumeProfile.pdfHref}`, import.meta.url));
   assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");

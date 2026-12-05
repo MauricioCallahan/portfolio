@@ -31,7 +31,7 @@ export default function Hero() {
             <ul className="home-technologies" aria-label="Project technologies">
               {["React", "TypeScript", "TanStack Query", "Python", "Flask"].map(name => <li key={name}><Badge>{name}</Badge></li>)}
             </ul>
-            <Link className="button home-story-cta" href="/projects/riven-market">Explore Riven Market <span aria-hidden="true">↗</span></Link>
+            <Link className="button home-story-cta" href="/projects#riven-market">Explore Riven Market <span aria-hidden="true">↗</span></Link>
           </div>
           <RivenProcess />
         </div>

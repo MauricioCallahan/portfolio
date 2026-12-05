@@ -4,7 +4,7 @@ import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import type { ResumeEntry } from "@/data/resume";
-import type { Project } from "@/data/projects";
+import { projectHref, type Project } from "@/data/projects";
 import { getProjectFocusTransform } from "@/lib/resume";
 import { coordinateProjectFocus, type ProjectFocusPhase } from "@/lib/projectFocus";
 import ProjectDetails from "@/components/projects/ProjectDetails";
@@ -169,7 +169,7 @@ export default function ProjectFocus({ selection, onClose }: { selection: Projec
       <div ref={rootRef} className="project-focus" data-phase={phase} style={{ top: selection.scrollY + 24 }} role="dialog" aria-modal="true" aria-labelledby={`heading-focus-${selection.entry.id}`}>
         <div className="project-focus-controls">
           <button ref={backRef} className="button" type="button" onClick={close}>← Back to experience</button>
-          <Link className="text-link" href={`/projects/${selection.project.slug}`}>Open project page ↗</Link>
+          <Link className="text-link" href={projectHref(selection.project.slug)}>Open project page ↗</Link>
           <span className="project-focus-status" role="status">{phase === "open" ? "Project details open" : phase === "moving-card" || phase === "revealing-details" ? "Opening project…" : "Returning to experience…"}</span>
         </div>
         <div className="project-focus-grid">
@@ -178,7 +178,7 @@ export default function ProjectFocus({ selection, onClose }: { selection: Projec
           </div>
           <div ref={detailsRef} className="project-focus-details" inert={phase !== "open"} aria-hidden={phase !== "open"}>
             <ProjectDetails project={selection.project} />
-            <Link className="text-link" href={`/projects/${selection.project.slug}`}>Even deeper dive??</Link>
+            <Link className="text-link" href={projectHref(selection.project.slug)}>Even deeper dive??</Link>
           </div>
         </div>
       </div>

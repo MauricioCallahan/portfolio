@@ -102,7 +102,26 @@ try {
   assert.ok(await page.locator(".navbar").evaluate((nav) => nav.getBoundingClientRect().height < 80),
     "the mobile navbar should fit on one row");
 
-  await page.goto("http://127.0.0.1:3000/projects/fire");
+  // Old project pages redirect to their pop-up on /projects.
+  await page.goto("http://127.0.0.1:3000/projects/riven-market");
+  await page.waitForURL("**/projects#riven-market");
+  const riven = page.locator('dialog[data-project="riven-market"]');
+  await riven.waitFor({ state: "visible" });
+  assert.equal(await riven.evaluate((dialog) => dialog.open && dialog.contains(document.activeElement)), true,
+    "an old project link should open its pop-up with focus inside it");
+  await page.keyboard.press("Escape");
+  await riven.waitFor({ state: "hidden" });
+  // The dialog's close event arrives a task after it hides, so wait for the address to follow.
+  await page.waitForFunction(() => location.hash === "");
+  const details = page.getByRole("button", { name: "Promptling details" });
+  await details.click();
+  const promptling = page.locator('dialog[data-project="promptling"]');
+  await promptling.waitFor({ state: "visible" });
+  assert.equal(await page.evaluate(() => location.hash), "#promptling");
+  await promptling.getByRole("button", { name: "Close" }).click();
+  await promptling.waitFor({ state: "hidden" });
+  assert.equal(await details.evaluate((button) => button === document.activeElement), true,
+    "closing a pop-up should return focus to its Details button");
   await aligned();
   assert.equal(await page.locator('.navbar-links a[aria-current="page"]').textContent(), "Projects");
   await page.setViewportSize({ width: 1280, height: 900 });

@@ -63,17 +63,18 @@ export const resumeSections: { id: string; title: string; entries: ResumeEntry[]
     id: "projects", title: "Projects",
     entries: [
       {
-        id: "fire", title: "FIRE! Budgeting App", dates: "In progress", duration: "Launch project", summary: "Concurrent ledgers & secure APIs",
-        technologies: ["Next.js", "TypeScript", "Java", "Spring Boot", "Supabase", "PostgreSQL"], projectHref: "/projects/fire",
+        id: "promptling", title: "Promptling", dates: "November 2026", summary: "Desktop companion for Claude",
+        technologies: ["Electron", "TypeScript", "Claude Code Headless", "Playwright"], projectHref: "/projects#promptling",
         bullets: [
-          "Designed a PostgreSQL ledger with triggers and ordered row locks that keep totals accurate under concurrency",
-          "Secured user data with row level security and column level permissions, verified by 34 SQL permission checks",
-          "Implemented a stateless Spring Boot backend validating Supabase tokens, covered by 30 JUnit assertions",
+          "Built a Windows desktop companion with a global hotkey to chat with Claude over any app, plus chat search",
+          "Hardened Electron with context isolation, a strict CSP, typed IPC via context bridges, and blocked navigation",
+          "Classified Claude Code failures (offline, rate limit, signed out, timeout), recovering transient ones with Retry",
+          "Shipped 100+ automated tests (27 Playwright end to end) with a fake Claude CLI for deterministic runs",
         ],
       },
       {
         id: "riven-market", title: "Riven Market Pricing Tool", dates: "March 2026", duration: "About 3–4 months", summary: "Live auction price estimation",
-        technologies: ["React", "TypeScript", "TanStack Query", "Python", "Flask"], projectHref: "/projects/riven-market",
+        technologies: ["React", "TypeScript", "TanStack Query", "Python", "Flask"], projectHref: "/projects#riven-market",
         bullets: [
           "Developed a price estimator for player traded items across 4 platforms from live auction data",
           "Engineered a 6 stage pricing engine using cosine similarity, archetype matching, and IQR outlier removal",
@@ -83,7 +84,7 @@ export const resumeSections: { id: string; title: string; entries: ResumeEntry[]
       },
       {
         id: "pose-detection", title: "Pose Detection", dates: "May 2026", duration: "About 2 months", summary: "Predicting body joints from radar",
-        technologies: ["Python", "PyTorch", "NumPy"], projectHref: "/projects/radar-pose",
+        technologies: ["Python", "PyTorch", "NumPy"], projectHref: "/projects#radar-pose",
         bullets: [
           "Trained a custom CNN and modified ResNet18 with a 4 person team to predict 17 body joints from radar data",
           "Preprocessed MMVR radar data by normalizing inputs and generating Gaussian target heatmaps for training",

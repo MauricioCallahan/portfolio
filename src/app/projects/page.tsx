@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
-import ProjectCard from "@/components/projects/ProjectCard";
+import ProjectGallery from "@/components/projects/ProjectGallery";
 import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Projects by Mauricio Callahan: the FIRE budgeting app, the Riven Market pricing tool, and Radar Pose.",
+  description: "Projects by Mauricio Callahan: the Riven Market pricing tool, the Promptling desktop companion for Claude, and Radar Pose.",
 };
 
 export default function Projects() {
   return (
-    <section className="page-intro">
-      <h1>Projects</h1>
-      <p>A starting point for project overviews, technical details, and results.</p>
-      <ul className="project-grid">
-        {projects.map((project) => <ProjectCard key={project.slug} {...project} />)}
-      </ul>
+    <section className="projects-page" aria-labelledby="projects-title">
+      <header className="projects-intro">
+        <p className="projects-eyebrow">Projects</p>
+        <h1 id="projects-title">Things I built.</h1>
+      </header>
+      <p className="projects-label" aria-hidden="true">Highlighted</p>
+      <ProjectGallery projects={projects} />
     </section>
   );
 }

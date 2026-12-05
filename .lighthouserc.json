@@ -8,10 +8,7 @@
         "http://localhost:3000/",
         "http://localhost:3000/about",
         "http://localhost:3000/experience",
-        "http://localhost:3000/projects",
-        "http://localhost:3000/projects/fire",
-        "http://localhost:3000/projects/riven-market",
-        "http://localhost:3000/projects/radar-pose"
+        "http://localhost:3000/projects"
       ]
     },
     "assert": {
